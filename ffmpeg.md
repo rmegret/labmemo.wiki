@@ -7,6 +7,11 @@ Output a single frame from the video into an image file:
 ffmpeg -i video1.avi -ss 00:00:00 -vframes 1 video1/out%05d.png
 ```
 
+### Extract frames every K number of frames. Possible useful for creating datasets: 
+
+```
+ffmpeg -i video1.avi -ss 00:00:00 -vf "select=not(mod(n\,K))" -vsync vfr -q:v 2 frames/out%05d.png
+```
 ### AVI to MP4
 
 Basic conversion from AVI to MP4
